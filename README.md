@@ -43,6 +43,10 @@ Stack: Node.js 24, Express 5, Prisma 7 with SQLite, Zod 4.
 
 The demo user has 44 media items.
 
+## API docs
+
+With the server running, open [http://localhost:3000/docs](http://localhost:3000/docs). The page describes every endpoint and can send requests: call `POST /auth/login` first to try the protected ones. The OpenAPI spec itself is at `/docs/openapi.yaml` (source: `docs/openapi.yaml`).
+
 ## Try it with curl
 
 The API uses a session cookie. Log in and save the cookie to `cookies.txt`:
