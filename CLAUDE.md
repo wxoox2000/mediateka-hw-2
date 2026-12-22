@@ -6,6 +6,8 @@ REST API for a personal media list: Express 5, Prisma 7 on SQLite, Zod 4, Node 2
 
 - `PRD.md`: read it before you change what the API does: business rules, validation limits, a new endpoint or field, or any question about rating, status or who sees which items. Its open questions are unanswered by the customer: keep the current behavior there and ask the user.
 - `ROADMAP.md`: read it when you pick the next task or when the user names a planned task.
+- `docs/openapi.yaml`: the OpenAPI spec. When you add, remove or change an endpoint, update it in the same change.
+- `specs/`: one spec per feature. Read the feature's spec before you build or change that feature.
 
 ## Layout
 
