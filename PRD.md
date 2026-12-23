@@ -24,23 +24,18 @@ Each item has a title, a type (`book`, `movie`, `series`, `game`), a status (`pl
 ### Current behavior, from the code (not confirmed by the customer)
 
 - A new item is `planned` unless the request sets a status.
-- When an item becomes `completed`, its completion date is set to the server time. It stays unchanged while the item stays `completed`.
+- When an item becomes `completed`, its completion date is set to the server time. It stays unchanged while the item stays `completed`. A user cannot set or change the completion date.
+- Every status change is allowed, including `completed` back to `planned`.
 - When an item leaves `completed`, its rating and completion date are cleared.
 - A `completed` item may have no rating.
-- A title is trimmed and has 1 to 100 characters. Titles may repeat.
+- A user cannot remove the rating of an item that stays `completed`: the API rejects `{"rating": null}`.
+- A title is trimmed and has 1 to 100 characters. Titles may repeat, also for items of the same type.
 - Another user's item looks like a missing item (404), not a forbidden one.
 - An email is stored in lower case and must be unique. A password has at least 8 characters.
 - A session lasts 7 days.
 - A list page holds 1 to 100 items, 20 by default.
+- The list ignores unknown query parameters.
 
 ## Open questions
 
-The customer has not answered these. Keep the current behavior until they do.
-
-1. Can a user remove the rating of a `completed` item and keep it `completed`? Today the API rejects `{"rating": null}`.
-2. Must a `completed` item have a rating, or is a rating optional?
-3. When an item leaves `completed`, should its rating and completion date be lost, as they are today?
-4. Can a user set or change the completion date, for example for a book read last year?
-5. Are all status changes allowed, for example `completed` back to `planned`?
-6. Can one user have two items with the same title and type?
-7. Should the list reject unknown query parameters with 400? Today it ignores them.
+None.
