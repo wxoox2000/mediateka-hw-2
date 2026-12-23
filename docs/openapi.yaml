@@ -154,6 +154,10 @@ paths:
         Items without a rating come after all rated items, in both directions.
         Items with the same rating, and items without a rating, come newest
         first. The `status` filter and pagination apply to the sorted list.
+
+        With `type`, the list holds only items of the listed types. The
+        `type` and `status` filters combine: an item must match both. An
+        unknown or empty type, or a repeated `type` parameter, returns 400.
       parameters:
         - name: status
           in: query
@@ -161,6 +165,19 @@ paths:
           schema:
             $ref: "#/components/schemas/MediaStatus"
           example: completed
+        - name: type
+          in: query
+          description: |
+            Return only items of these types: a comma-separated list. Spaces
+            around each value are trimmed, and a repeated type counts once.
+          style: form
+          explode: false
+          schema:
+            type: array
+            minItems: 1
+            items:
+              $ref: "#/components/schemas/MediaType"
+          example: [book, movie]
         - name: rating
           in: query
           description: |
