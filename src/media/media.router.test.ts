@@ -153,6 +153,93 @@ describe("GET /media", () => {
     });
   });
 
+  describe("sorted by rating", () => {
+    beforeEach(async () => {
+      // Created oldest to newest.
+      const items = [
+        { title: "Three old", status: "completed", rating: 3 },
+        { title: "Unrated completed", status: "completed" },
+        { title: "Five", status: "completed", rating: 5 },
+        { title: "Planned", status: "planned" },
+        { title: "One", status: "completed", rating: 1 },
+        { title: "Three new", status: "completed", rating: 3 },
+      ];
+      for (const item of items) {
+        await agent.post("/media").send({ type: "book", ...item });
+      }
+    });
+
+    const titles = (res: request.Response) =>
+      (res.body as { items: { title: string }[] }).items.map((i) => i.title);
+
+    it("puts the highest rating first and unrated items last", async () => {
+      const res = await agent.get("/media?rating=descending");
+
+      expect(res.status).toBe(200);
+      expect(res.body).toMatchObject({ rating: "descending", totalItems: 6 });
+      expect(titles(res)).toEqual([
+        "Five",
+        "Three new",
+        "Three old",
+        "One",
+        "Planned",
+        "Unrated completed",
+      ]);
+    });
+
+    it("puts the lowest rating first and unrated items last", async () => {
+      const res = await agent.get("/media?rating=ascending");
+
+      expect(res.body).toMatchObject({ rating: "ascending" });
+      expect(titles(res)).toEqual([
+        "One",
+        "Three new",
+        "Three old",
+        "Five",
+        "Planned",
+        "Unrated completed",
+      ]);
+    });
+
+    it("keeps the newest first with rating=none or no rating", async () => {
+      const withNone = await agent.get("/media?rating=none");
+      const without = await agent.get("/media");
+
+      expect(withNone.body).toMatchObject({ rating: "none" });
+      expect(without.body).toMatchObject({ rating: "none" });
+      expect(titles(withNone)).toEqual(titles(without));
+      expect(titles(without)).toEqual([
+        "Three new",
+        "One",
+        "Planned",
+        "Five",
+        "Unrated completed",
+        "Three old",
+      ]);
+    });
+
+    it("works with the status filter and pagination", async () => {
+      const res = await agent.get(
+        "/media?status=completed&rating=descending&page=2&perPage=2",
+      );
+
+      expect(res.body).toMatchObject({
+        page: 2,
+        perPage: 2,
+        totalItems: 5,
+        totalPages: 3,
+      });
+      expect(titles(res)).toEqual(["Three old", "One"]);
+    });
+
+    it("rejects an unknown sort value", async () => {
+      const res = await agent.get("/media?rating=desc");
+
+      expect(res.status).toBe(400);
+      expect(res.body).toHaveProperty("errors.rating");
+    });
+  });
+
   it("rejects an invalid page number", async () => {
     const res = await agent.get("/media?page=0");
 

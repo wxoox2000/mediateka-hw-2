@@ -28,8 +28,11 @@ export const updateMediaSchema = z
     when: (payload) => payload.issues.length === 0,
   });
 
+export const ratingSortSchema = z.enum(["none", "ascending", "descending"]);
+
 export const listMediaQuerySchema = z.object({
   status: mediaStatusSchema.optional(),
+  rating: ratingSortSchema.default("none"),
   page: z.coerce.number().int().min(1).default(1),
   perPage: z.coerce.number().int().min(1).max(100).default(20),
 });
@@ -39,6 +42,7 @@ export const mediaIdParamsSchema = z.object({
 });
 
 export type MediaStatusValue = z.infer<typeof mediaStatusSchema>;
+export type RatingSortValue = z.infer<typeof ratingSortSchema>;
 export type CreateMediaInput = z.infer<typeof createMediaSchema>;
 export type UpdateMediaInput = z.infer<typeof updateMediaSchema>;
 export type ListMediaQuery = z.infer<typeof listMediaQuerySchema>;
