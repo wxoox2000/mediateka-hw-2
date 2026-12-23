@@ -43,5 +43,4 @@ The customer has not answered these. Keep the current behavior until they do.
 4. Can a user set or change the completion date, for example for a book read last year?
 5. Are all status changes allowed, for example `completed` back to `planned`?
 6. Can one user have two items with the same title and type?
-7. Does the list need a type filter, a title search or other sort orders?
-8. Should the list reject unknown query parameters with 400? Today it ignores them.
+7. Should the list reject unknown query parameters with 400? Today it ignores them.
